@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Verify your phone | AdvocateConnect{% endblock %}
+{% block content %}
+<main class="auth-layout auth-layout-single"><section class="auth-panel glass-card"><p class="eyebrow">ONE LAST STEP</p><h1>Verify your phone</h1><p class="muted">Enter the six-digit code for your registered mobile number.</p>
+    {% if development_otp_enabled %}<p class="form-note" role="note">Development mode: Check your VS Code terminal for the OTP.</p>{% endif %}
+    {% if otp_used %}<p class="form-note" role="status">This OTP has already been used. Please register again if your phone is still unverified.</p>{% elif otp_expired %}<p class="form-note" role="status">This OTP has expired. Please register again to get a new code.</p>{% endif %}
+    <form method="post" class="stack-form">{% csrf_token %}<label class="form-field" for="otp">Six-digit code<input class="form-control otp-input" id="otp" type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-describedby="otp-help" required></label><p class="form-note" id="otp-help">The code expires after five minutes. You have up to five attempts. Attempts remaining: {{ attempts_remaining }}.</p><button class="button button-primary button-wide" type="submit" {% if otp_used or otp_expired or attempts_remaining == 0 %}disabled{% endif %}>Verify Phone</button></form>
+    {% if development_otp_enabled and not otp_used %}<form method="post" class="stack-form">{% csrf_token %}<input type="hidden" name="action" value="resend"><button class="button button-secondary button-wide" type="submit" {% if resend_wait_seconds %}disabled{% endif %}>Request a fresh development OTP</button>{% if resend_wait_seconds %}<p class="form-note">You can request another code in {{ resend_wait_seconds }} seconds.</p>{% endif %}</form>{% endif %}
+</section></main>
+{% endblock %}

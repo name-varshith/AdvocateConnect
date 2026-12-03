@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}{{ role_title }} login | AdvocateConnect{% endblock %}
+{% block content %}
+<main class="auth-layout">
+    <section class="auth-story glass-card">
+        <p class="eyebrow">A MORE HUMAN WAY TO FIND COUNSEL</p>
+        <h1>Your next step starts with a conversation.</h1>
+        <p>Sign in to continue with your {{ role_title|lower }} account and access a space designed around your work.</p>
+        <div class="story-mark" aria-hidden="true">A<span>·</span>C</div>
+        <p class="story-caption">Thoughtful connections. Clear next steps.</p>
+    </section>
+    <section class="auth-panel glass-card" aria-labelledby="login-heading">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2 id="login-heading">{{ role_title }} login</h2>
+        <p class="muted">Use your username or account email.</p>
+        <form method="post" class="stack-form" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="form-field">
+                {{ form.username.label_tag }}{{ form.username }}
+                {{ form.username.errors }}
+            </div>
+            <div class="form-field">
+                {{ form.password.label_tag }}{{ form.password }}
+                {{ form.password.errors }}
+            </div>
+            <button class="button button-primary button-wide" type="submit">Sign in</button>
+        </form>
+        <div class="auth-links">
+            <a href="{% url 'password_reset' %}">Forgot password?</a>
+            {% if registration_url %}<a href="{% url registration_url %}">Create a client account</a>{% endif %}
+        </div>
+        {% if role == 'advocate' %}
+            <p class="form-note">Advocate accounts are currently created by an administrator. Contact AdvocateConnect if you need access.</p>
+        {% endif %}
+        <p class="switch-role">Looking for {{ other_role_title|lower }} access? <a href="{% url other_login_url %}">Go to {{ other_role_title|lower }} login</a></p>
+    </section>
+</main>
+{% endblock %}

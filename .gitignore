@@ -1,0 +1,32 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+secrets.json
+
+# Local databases and SQLite journals may contain user or test data
+*.sqlite3
+*.sqlite3-journal
+
+# Generated / local-only files
+staticfiles/
+media/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Create client account | AdvocateConnect{% endblock %}
+{% block content %}
+<main class="auth-layout auth-layout-single"><section class="auth-panel glass-card"><p class="eyebrow">GET STARTED</p><h1>Create your client account</h1><p class="muted">A few details help us connect your account to your phone.</p>
+    <form method="post" class="stack-form">{% csrf_token %}{{ form.non_field_errors }}{{ form.as_p }}<button class="button button-primary button-wide" type="submit">Continue to phone verification</button></form>
+    <p class="switch-role">Already registered? <a href="{% url 'client_login' %}">Client login</a></p>
+</section></main>
+{% endblock %}

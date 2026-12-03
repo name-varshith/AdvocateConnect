@@ -1,0 +1,68 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14213D">
+    <title>{% block title %}AdvocateConnect{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="{% url 'home' %}" aria-label="AdvocateConnect home">
+        Advocate<span>Connect</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}#advocates">Find an advocate</a>
+        {% if user.is_authenticated %}
+            {% if user.userprofile.role == 'client' %}
+                <a href="{% url 'client_dashboard' %}">Client dashboard</a>
+            {% elif user.userprofile.role == 'advocate' %}
+                <a href="{% url 'advocate_dashboard' %}">Advocate dashboard</a>
+            {% endif %}
+            <form class="nav-logout" method="post" action="{% url 'logout' %}">
+                {% csrf_token %}<button class="nav-link-button" type="submit">Log out</button>
+            </form>
+        {% else %}
+            <a href="{% url 'client_login' %}">Client login</a>
+            <a href="{% url 'advocate_login' %}">Advocate login</a>
+            <a class="nav-cta" href="{% url 'client_register' %}">Create client account</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% if messages %}
+    <div class="message-stack" aria-live="polite">
+        {% for message in messages %}
+            <div class="message message-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer class="site-footer">
+    <div><a class="brand brand-footer" href="{% url 'home' %}">Advocate<span>Connect</span></a>
+        <p>Local counsel. A more confident next step.</p></div>
+    <p class="footer-note">A connection platform, not a law firm.</p>
+</footer>
+<script>
+    const navButton = document.querySelector('.nav-toggle');
+    const siteNav = document.querySelector('.site-nav');
+    if (navButton && siteNav) {
+        navButton.addEventListener('click', () => {
+            const open = siteNav.classList.toggle('is-open');
+            navButton.setAttribute('aria-expanded', String(open));
+            navButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        });
+    }
+</script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

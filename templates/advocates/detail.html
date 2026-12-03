@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ advocate.name }} | AdvocateConnect{% endblock %}
+{% block content %}
+<main class="dashboard-shell detail-shell">
+    <a class="text-link" href="{% url 'home' %}">← Back to directory</a>
+    <article class="glass-card detail-card"><div class="profile-heading"><div class="avatar avatar-large">{{ advocate.name|first|upper }}</div><div><p class="eyebrow">PUBLIC DIRECTORY PROFILE</p><h1>{{ advocate.name }}</h1><p>{{ advocate.practice_area }} · {{ advocate.seniority }}</p></div></div>
+        <p class="profile-meta">{{ advocate.city }}, {{ advocate.district }} · {{ advocate.experience }} years' experience</p><p class="profile-copy">{{ advocate.description }}</p>
+        <p class="verification-note">This profile is listed in the directory. AdvocateConnect has not independently verified professional credentials.</p>
+        <div class="detail-actions"><a class="button button-primary" href="tel:{{ advocate.phone }}">Call {{ advocate.phone }}</a><a class="button button-outline" href="mailto:{{ advocate.email }}">Email advocate</a></div>
+    </article>
+</main>
+{% endblock %}
